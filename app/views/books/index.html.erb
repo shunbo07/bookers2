@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="row">
+
+    <div class="col-md-3">
+      <%= render "userinfo", user: Current.user, book: @book %>
+    </div>
+
+    <div class="col-md-8 offset-md-1">
+
+      <h1>Books</h1>
+
+      <% if @book.errors.any? %>
+        <h3><%= @book.errors.count %> errors prohibited this book from being saved:</h3>
+
+        <ul>
+          <% @book.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Opinion</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @books.each do |book| %>
+            <tr>
+              <td>
+                <%= link_to user_path(book.user) do %>
+                  <% if book.user.profile_image.attached? %>
+                    <%= image_tag book.user.profile_image, size: "100x100" %>
+                  <% end %>
+                <% end %>
+              </td>
+
+              <td>
+                <%= link_to book.title, book_path(book) %>
+              </td>
+
+              <td>
+                <%= book.body %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+</div>

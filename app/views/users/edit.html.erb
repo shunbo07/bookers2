@@ -1,0 +1,28 @@
+<h1>Edit User</h1>
+
+<% if @user.errors.any? %>
+  <h3><%= @user.errors.count %> errors prohibited this user from being saved:</h3>
+
+  <ul>
+    <% @user.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @user do |f| %>
+
+  <p>Name</p>
+  <%= f.text_field :name %>
+
+  <p>Profile Image</p>
+  <%= f.file_field :profile_image, accept: "image/*" %>
+
+  <p>Introduction</p>
+  <%= f.text_area :introduction %>
+
+  <br>
+
+  <%= f.submit "Update User" %>
+
+<% end %>

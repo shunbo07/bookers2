@@ -1,0 +1,28 @@
+<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+
+<h2>Log in</h2>
+
+<%= form_with url: session_path do |form| %>
+
+  <p>Name</p>
+  <%= form.text_field :name,
+      required: true,
+      autofocus: true,
+      autocomplete: "username" %>
+
+  <p>Password</p>
+  <%= form.password_field :password,
+      required: true,
+      autocomplete: "current-password",
+      maxlength: 72 %>
+
+  <br>
+
+  <%= form.submit "Log in" %>
+
+<% end %>
+
+<br>
+
+<%= link_to "Sign up", new_user_path %>

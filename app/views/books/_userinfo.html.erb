@@ -1,0 +1,40 @@
+<h2>User info</h2>
+
+<%= link_to user_path(user) do %>
+  <% if user.profile_image.attached? %>
+    <%= image_tag user.profile_image, size: "100x100" %>
+  <% end %>
+<% end %>
+
+<p>
+  <strong>Name:</strong>
+  <%= user.name %>
+</p>
+
+<p>
+  <strong>Introduction:</strong>
+  <%= user.introduction %>
+</p>
+
+<%= link_to edit_user_path(user),
+            class: "btn btn-outline-secondary btn-block" do %>
+  <i class="fas fa-user-cog"></i>
+<% end %>
+
+<hr>
+
+<h2>New book</h2>
+
+<%= form_with model: book do |f| %>
+
+  <p>Title</p>
+  <%= f.text_field :title %>
+
+  <p>Opinion</p>
+  <%= f.text_area :body %>
+
+  <br>
+
+  <%= f.submit "Create Book" %>
+
+<% end %>
