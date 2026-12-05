@@ -1,28 +1,43 @@
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+<%= tag.div(flash[:alert], class: "alert alert-danger") if flash[:alert] %>
+<%= tag.div(flash[:notice], class: "alert alert-success") if flash[:notice] %>
 
-<h2>Log in</h2>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12 col-md-8 col-lg-5 px-5 px-sm-0">
 
-<%= form_with url: session_path do |form| %>
+      <h2>Log in</h2>
 
-  <p>Name</p>
-  <%= form.text_field :name,
-      required: true,
-      autofocus: true,
-      autocomplete: "username" %>
+      <%= form_with url: session_path do |form| %>
 
-  <p>Password</p>
-  <%= form.password_field :password,
-      required: true,
-      autocomplete: "current-password",
-      maxlength: 72 %>
+        <div class="form-group mb-3">
+          <label>Name</label>
+          <%= form.text_field :name,
+              class: "form-control",
+              required: true,
+              autofocus: true,
+              autocomplete: "username" %>
+        </div>
 
-  <br>
+        <div class="form-group mb-3">
+          <label>Password</label>
+          <%= form.password_field :password,
+              class: "form-control",
+              required: true,
+              autocomplete: "current-password",
+              maxlength: 72 %>
+        </div>
 
-  <%= form.submit "Log in" %>
+        <div class="form-group">
+          <%= form.submit "Log in",
+                          class: "btn btn-primary" %>
+        </div>
 
-<% end %>
+      <% end %>
 
-<br>
+      <p class="mt-3">
+        <%= link_to "Sign up", new_user_path %>
+      </p>
 
-<%= link_to "Sign up", new_user_path %>
+    </div>
+  </div>
+</div>
